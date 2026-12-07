@@ -1438,7 +1438,8 @@ namespace ExpressProfiler
                 found = FindText(regex, current + 1, count - 1, 1);
                 if (found < 0 && wrapAround)
                 {
-                    found = FindText(regex, 0, current - 1, 1);
+                    // The wrapped pass ends at the focused row: when it is the only match, it is found again.
+                    found = FindText(regex, 0, current, 1);
                 }
             }
             else
@@ -1446,7 +1447,7 @@ namespace ExpressProfiler
                 found = FindText(regex, current < 0 ? count - 1 : current - 1, 0, -1);
                 if (found < 0 && wrapAround && current >= 0)
                 {
-                    found = FindText(regex, count - 1, current + 1, -1);
+                    found = FindText(regex, count - 1, current, -1);
                 }
             }
             if (found >= 0)
