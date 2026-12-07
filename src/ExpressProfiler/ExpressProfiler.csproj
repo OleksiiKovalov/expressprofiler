@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>ExpressProfiler</RootNamespace>
+    <AssemblyName>ExpressProfiler</AssemblyName>
+    <ApplicationIcon>Resources\Application.ico</ApplicationIcon>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>2.3.0</Version>
+    <Product>Express Profiler</Product>
+    <AssemblyTitle>Express Profiler</AssemblyTitle>
+    <Description>Simple and fast replacement for SQL Server Profiler</Description>
+    <Authors>Oleksii Kovalov</Authors>
+    <Company />
+    <Copyright>Copyright © Oleksii Kovalov 2009-2026</Copyright>
+    <RepositoryUrl>https://github.com/OleksiiKovalov/expressprofiler</RepositoryUrl>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <!-- Optional code signing: put a sign.bat next to this project file. -->
+  <Target Name="SignOutput" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And Exists('$(MSBuildProjectDirectory)\sign.bat')">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\sign.bat&quot; &quot;$(TargetPath)&quot;" />
+  </Target>
+
+</Project>
